@@ -316,7 +316,8 @@
   .hol-group { margin-top: 16px; }
   .hol-group h3 { font-size: 1.15rem; color: var(--brick); margin-bottom: 6px; }
   .hol-group ul { margin: 0; padding: 0; list-style: none; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; }
-  .hol-group li { padding: 10px 14px; border-bottom: 1px solid var(--line); font-weight: 700; }
+  .hol-group li { padding: 10px 14px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .hol-group li b { font-weight: 800; }
   .hol-group li:last-child { border-bottom: 0; }
   .hol-ok { width: 100%; margin-top: 18px; }
 
@@ -706,16 +707,25 @@
     <h2 id="sheetTitle">Hours</h2>
     <button class="sheet-close" type="button" aria-label="Close">&times;</button>
   </div>
-  <button class="hol-link" id="holidayLink" type="button" hidden>See our holiday hours</button>
+  <button class="hol-link" id="holidayLink" type="button" hidden>See our holiday schedule</button>
   <table class="hours"><tbody class="js-hours"></tbody></table>
 </div></dialog>
 
 <dialog class="sheet center-pop" id="holidaySheet" aria-labelledby="holidayTitle"><div class="sheet-body">
   <div class="sheet-head">
-    <h2 id="holidayTitle">Holiday Hours</h2>
+    <h2 id="holidayTitle">Holiday Schedule</h2>
     <button class="sheet-close" type="button" aria-label="Close">&times;</button>
   </div>
-  <div id="holidayList"></div>
+  <div id="holidayList">
+    <div class="hol-group"><h3>Christmas</h3><ul>
+      <li><b>December 21st-23rd:</b> Open 5PM-8PM</li>
+      <li><b>December 24th-26th:</b> Closed</li>
+      <li><b>December 30th:</b> Open 5PM-8PM</li>
+    </ul></div>
+    <div class="hol-group"><h3>New Year</h3><ul>
+      <li><b>December 31st-January 2nd:</b> Open 5PM-8PM</li>
+    </ul></div>
+  </div>
   <button class="btn btn-brick hol-ok" type="button" onclick="closeSheet(this.closest('dialog'))">Got it</button>
 </div></dialog>
 
@@ -749,13 +759,13 @@ const HOURS = {
 /* =====================================================================
    HOLIDAY HOURS (Christmas 2026). Dates listed here replace the regular
    hours above on that exact day; every other day uses the regular hours.
-   From popupFrom through until, the "Holiday Hours" pop-up opens once
+   From popupFrom through until, the "Holiday Schedule" pop-up opens once
    per visit and the hours tables show real dates. After until, it all
    switches back to the regular hours by itself.
    Preview any day: https://sherisplacevt.com/?asof=2026-12-24
    ===================================================================== */
 const HOLIDAY = {
-  name: "Holiday Hours",
+  name: "Holiday Schedule",
   popupFrom: "2026-12-14",
   until: "2027-01-02",
   dates: {
@@ -1289,21 +1299,8 @@ const nextOpen = () => {
 };
 $("#statusText").textContent = h ? `Open today ${fmt(h[0])} – ${fmt(h[1])}` : `Closed today · Open ${nextOpen()}`;
 
-// Holiday pop-up: built from HOLIDAY above so the list always matches the real hours
+// Holiday pop-up: the schedule text lives in the #holidaySheet markup (Matt's exact wording)
 if (holidayOn) {
-  const fullDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-  const groups = [];
-  const add = (title, iso) => { let g = groups.find((x) => x.title === title); if (!g) groups.push(g = { title, days: [] }); g.days.push(fullDate(iso)); };
-  for (const [iso, hh] of Object.entries(HOLIDAY.dates).sort()) add(hh ? `Open ${span(hh)}` : "Closed", iso);
-  // after the last holiday date, list the regular-hours days until the schedule ends
-  const lastHoliday = Object.keys(HOLIDAY.dates).sort().at(-1);
-  for (let d = addDays(new Date(lastHoliday + "T12:00:00"), 1); isoOf(d) <= HOLIDAY.until; d = addDays(d, 1)) {
-    const hh = HOURS[DAYS[d.getDay()]];
-    if (hh) add(`Back to regular hours, ${span(hh)}`, isoOf(d));
-  }
-  $("#holidayTitle").textContent = HOLIDAY.name;
-  $("#holidayList").innerHTML = groups.map((g) => `
-    <div class="hol-group"><h3>${g.title}</h3><ul>${g.days.map((d) => `<li>${d}</li>`).join("")}</ul></div>`).join("");
   $("#holidayLink").hidden = false;
   $("#holidayLink").addEventListener("click", () => { closeSheet($("#hoursSheet")); setTimeout(() => $("#holidaySheet").showModal(), 240); });
 }

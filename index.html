@@ -114,7 +114,7 @@
 
   /* ---------- Holiday decorations (only while the holiday schedule is on; see HOLIDAY) ---------- */
   .garland, .snow { display: none; }
-  .holiday .garland {
+  .decor .garland {
     display: block; position: absolute; top: 0; left: 0; right: 0; height: 40px; z-index: 2; pointer-events: none;
     background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNDAnIGhlaWdodD0nNDAnIHZpZXdCb3g9JzAgMCAxNDAgNDAnPiA8cGF0aCBkPSdNLTIgNCBRNzAgNDAgMTQyIDQnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzE2M2EyMicgc3Ryb2tlLXdpZHRoPScxMScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+IDxwYXRoIGQ9J00tMiA0IFE3MCA0MCAxNDIgNCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjQ1NTJmJyBzdHJva2Utd2lkdGg9JzcnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWRhc2hhcnJheT0nMiAzJy8+IDxwYXRoIGQ9J00tMiAyIFE3MCAzNiAxNDIgMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMmY2YjNhJyBzdHJva2Utd2lkdGg9JzInIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWRhc2hhcnJheT0nMSA0Jy8+IDxnIHN0cm9rZT0nIzE2M2EyMicgc3Ryb2tlLXdpZHRoPScxJz48bGluZSB4MT0nMzUnIHkxPScxNScgeDI9JzM1JyB5Mj0nMTknLz48bGluZSB4MT0nNzAnIHkxPScyMScgeDI9JzcwJyB5Mj0nMjUnLz48bGluZSB4MT0nMTA1JyB5MT0nMTUnIHgyPScxMDUnIHkyPScxOScvPjwvZz4gPGNpcmNsZSBjeD0nMzUnIGN5PScyMicgcj0nNCcgZmlsbD0nI0Y0QjMyNCcvPjxjaXJjbGUgY3g9JzMzLjYnIGN5PScyMC42JyByPScxLjInIGZpbGw9JyNmZmY2ZDgnLz4gPGNpcmNsZSBjeD0nNzAnIGN5PScyOCcgcj0nNCcgZmlsbD0nI0M4MjYxQicvPjxjaXJjbGUgY3g9JzY4LjYnIGN5PScyNi42JyByPScxLjInIGZpbGw9JyNmZmI0YTgnLz4gPGNpcmNsZSBjeD0nMTA1JyBjeT0nMjInIHI9JzQnIGZpbGw9JyNGNEIzMjQnLz48Y2lyY2xlIGN4PScxMDMuNicgY3k9JzIwLjYnIHI9JzEuMicgZmlsbD0nI2ZmZjZkOCcvPiA8ZyBmaWxsPScjYjMyNjFlJz48Y2lyY2xlIGN4PScwJyBjeT0nNycgcj0nMy4yJy8+PGNpcmNsZSBjeD0nLTQnIGN5PScxMCcgcj0nMycvPjxjaXJjbGUgY3g9JzQnIGN5PScxMCcgcj0nMycvPiA8Y2lyY2xlIGN4PScxNDAnIGN5PSc3JyByPSczLjInLz48Y2lyY2xlIGN4PScxMzYnIGN5PScxMCcgcj0nMycvPjxjaXJjbGUgY3g9JzE0NCcgY3k9JzEwJyByPSczJy8+PC9nPiA8L3N2Zz4=") repeat-x center top / 140px 40px;
     filter: drop-shadow(0 3px 3px rgba(0,0,0,.35));
@@ -126,16 +126,16 @@
     filter: drop-shadow(0 -2px 3px rgba(0,0,0,.18));
   }
   .holiday .hero { padding-bottom: 88px; }
-  .holiday .snow { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  .holiday .hero { padding-top: 54px; }
-  @media (min-width: 1000px) { .holiday .hero { padding-top: 86px; padding-bottom: 104px; } }
+  .decor .snow { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .decor .hero { padding-top: 54px; }
+  @media (min-width: 1000px) { .decor .hero { padding-top: 86px; } .holiday .hero { padding-bottom: 104px; } }
   .logo-wrap { position: relative; width: min(92%, 440px); margin: 0 auto; }
   /* Christmas lights strung around the hero logo (built in JS while the holiday schedule is on) */
   .lights { display: none; }
-  .holiday .lights { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0;
+  .decor .lights { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0;
     animation: lights-in .8s ease-out 1.5s both; }
-  .holiday .hero-logo { position: relative; z-index: 1; }
-  .holiday .logo-wrap { width: min(84%, 420px); margin: 16px auto 18px; }
+  .decor .hero-logo { position: relative; z-index: 1; }
+  .decor .logo-wrap { width: min(84%, 420px); margin: 16px auto 18px; }
   @keyframes lights-in { from { opacity: 0; } }
   .lights .glow { animation: twinkle 2.4s ease-in-out infinite; }
   .lights .glass { animation: dim 2.4s ease-in-out infinite; }
@@ -313,10 +313,53 @@
   }
   @media (min-width: 1000px) { .visit-grid .map-wrap { height: 100%; } }
   .photo-lights { position: relative; }
-  .holiday .photo-lights { margin: 30px 16px 28px; }
-  .holiday .photo-lights .about-photo { margin: 0; }
+  .decor .photo-lights { margin: 30px 16px 28px; }
+  .decor .photo-lights .about-photo { margin: 0; }
   footer { position: relative; }
-  .holiday footer { padding-top: 62px; }
+  .decor footer { padding-top: 62px; }
+  /* ---------- New Year accents (Dec 31 to Jan 2 every year) ---------- */
+  .newyear .garland { background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNDAnIGhlaWdodD0nNDQnIHZpZXdCb3g9JzAgMCAxNDAgNDQnPgo8cGF0aCBkPSdNLTIgMyBRNzAgMzQgMTQyIDMnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzhhNWEwYycgc3Ryb2tlLXdpZHRoPSc3JyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz4KPHBhdGggZD0nTS0yIDMgUTcwIDM0IDE0MiAzJyBmaWxsPSdub25lJyBzdHJva2U9JyNmMmMxNGUnIHN0cm9rZS13aWR0aD0nNycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtZGFzaGFycmF5PScxLjYgMi4yJy8+CjxwYXRoIGQ9J00tMiAxIFE3MCAzMCAxNDIgMScgZmlsbD0nbm9uZScgc3Ryb2tlPScjZThlOGYwJyBzdHJva2Utd2lkdGg9JzIuNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtZGFzaGFycmF5PScxIDMnLz4KPGcgc3Ryb2tlPScjZDhjNzlhJyBzdHJva2Utd2lkdGg9JzEnPjxsaW5lIHgxPSczNScgeTE9JzEzJyB4Mj0nMzUnIHkyPScyMicvPjxsaW5lIHgxPScxMDUnIHkxPScxMycgeDI9JzEwNScgeTI9JzIyJy8+PGxpbmUgeDE9JzcwJyB5MT0nMTknIHgyPSc3MCcgeTI9JzI2Jy8+PC9nPgo8cGF0aCBkPSdNMzUuMCAyMS4wTDM2LjggMjUuNkw0MS43IDI1LjhMMzcuOSAyOC45TDM5LjEgMzMuN0wzNS4wIDMxLjBMMzAuOSAzMy43TDMyLjEgMjguOUwyOC4zIDI1LjhMMzMuMiAyNS42WicgZmlsbD0nI2ZmZDI0YScgc3Ryb2tlPScjYTg3NDBlJyBzdHJva2Utd2lkdGg9Jy44Jy8+CjxwYXRoIGQ9J00xMDUuMCAyMS4wTDEwNi44IDI1LjZMMTExLjcgMjUuOEwxMDcuOSAyOC45TDEwOS4xIDMzLjdMMTA1LjAgMzEuMEwxMDAuOSAzMy43TDEwMi4xIDI4LjlMOTguMyAyNS44TDEwMy4yIDI1LjZaJyBmaWxsPScjZmZkMjRhJyBzdHJva2U9JyNhODc0MGUnIHN0cm9rZS13aWR0aD0nLjgnLz4KPGNpcmNsZSBjeD0nNzAnIGN5PSczMScgcj0nNScgZmlsbD0nI2RjZGNlNicvPjxjaXJjbGUgY3g9JzY4LjQnIGN5PScyOS40JyByPScxLjYnIGZpbGw9JyNmZmYnLz48cmVjdCB4PSc2OCcgeT0nMjUnIHdpZHRoPSc0JyBoZWlnaHQ9JzIuNScgZmlsbD0nI2E4NzQwZScvPgo8L3N2Zz4=") repeat-x center top / 140px 44px; height: 44px; }
+  .newyear main h2::after {
+    content: ""; display: inline-block; width: 46px; height: 30px; margin-left: 8px; vertical-align: -2px;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1NicgaGVpZ2h0PSczNicgdmlld0JveD0nMCAwIDU2IDM2Jz4KPGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMTYgMzUpIHJvdGF0ZSgxNiknPjxlbGxpcHNlIGN4PScwJyBjeT0nLTEnIHJ4PSc1JyByeT0nMS42JyBmaWxsPScjYzk5YTJlJy8+PHBhdGggZD0nTTAgLTEgTDAgLTExJyBzdHJva2U9JyNjOTlhMmUnIHN0cm9rZS13aWR0aD0nMS44Jy8+CjxwYXRoIGQ9J00wIC0xMSBDLTQuMyAtMTIuNSAtNS4zIC0yMCAtNC45IC0yNCBMNC45IC0yNCBDNS4zIC0yMCA0LjMgLTEyLjUgMCAtMTFaJyBmaWxsPScjZjJjMTRlJy8+CjxwYXRoIGQ9J00wIC0xMSBDLTQuNSAtMTIuNSAtNS41IC0yMiAtNC42IC0zMSBMNC42IC0zMSBDNS41IC0yMiA0LjUgLTEyLjUgMCAtMTFaJyBmaWxsPScjZmZmNmRjJyBmaWxsLW9wYWNpdHk9Jy4zNScgc3Ryb2tlPScjYTg3NDBlJyBzdHJva2Utd2lkdGg9JzEuMicvPgo8Y2lyY2xlIGN4PSctMS41JyBjeT0nLTE2JyByPScuOScgZmlsbD0nI2ZmZicvPjxjaXJjbGUgY3g9JzEuNScgY3k9Jy0yMCcgcj0nLjgnIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PSctLjUnIGN5PSctMjInIHI9Jy43JyBmaWxsPScjZmZmJy8+PC9nPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDQwIDM1KSByb3RhdGUoLTE2KSc+PGVsbGlwc2UgY3g9JzAnIGN5PSctMScgcng9JzUnIHJ5PScxLjYnIGZpbGw9JyNjOTlhMmUnLz48cGF0aCBkPSdNMCAtMSBMMCAtMTEnIHN0cm9rZT0nI2M5OWEyZScgc3Ryb2tlLXdpZHRoPScxLjgnLz4KPHBhdGggZD0nTTAgLTExIEMtNC4zIC0xMi41IC01LjMgLTIwIC00LjkgLTI0IEw0LjkgLTI0IEM1LjMgLTIwIDQuMyAtMTIuNSAwIC0xMVonIGZpbGw9JyNmMmMxNGUnLz4KPHBhdGggZD0nTTAgLTExIEMtNC41IC0xMi41IC01LjUgLTIyIC00LjYgLTMxIEw0LjYgLTMxIEM1LjUgLTIyIDQuNSAtMTIuNSAwIC0xMVonIGZpbGw9JyNmZmY2ZGMnIGZpbGwtb3BhY2l0eT0nLjM1JyBzdHJva2U9JyNhODc0MGUnIHN0cm9rZS13aWR0aD0nMS4yJy8+CjxjaXJjbGUgY3g9Jy0xLjUnIGN5PSctMTYnIHI9Jy45JyBmaWxsPScjZmZmJy8+PGNpcmNsZSBjeD0nMS41JyBjeT0nLTIwJyByPScuOCcgZmlsbD0nI2ZmZicvPjxjaXJjbGUgY3g9Jy0uNScgY3k9Jy0yMicgcj0nLjcnIGZpbGw9JyNmZmYnLz48L2c+CjxwYXRoIGQ9J00yOC4wIDAuMEwyOS4xIDMuOUwzMy4wIDUuMEwyOS4xIDYuMUwyOC4wIDEwLjBMMjYuOSA2LjFMMjMuMCA1LjBMMjYuOSAzLjlaJyBmaWxsPScjZTBhNTI2Jy8+PGNpcmNsZSBjeD0nMjAnIGN5PSc0JyByPScxLjInIGZpbGw9JyNlMGE1MjYnLz48Y2lyY2xlIGN4PSczNicgY3k9JzMnIHI9JzEuMicgZmlsbD0nI2UwYTUyNicvPjwvc3ZnPg==") center / contain no-repeat;
+  }
+  .newyear .rcard { position: relative; }
+  .newyear .rcard::before {
+    content: ""; position: absolute; left: 8px; right: 8px; top: -6px; height: 14px; pointer-events: none;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMDAnIGhlaWdodD0nMTQnIHZpZXdCb3g9JzAgMCAyMDAgMTQnPjxjaXJjbGUgY3g9JzY1LjUnIGN5PSczLjUnIHI9JzEuOCcgZmlsbD0nIzJmOWE1YScvPjxyZWN0IHg9JzE2MC4wJyB5PScxLjYnIHdpZHRoPSc2JyBoZWlnaHQ9JzIuNicgcng9Jy42JyBmaWxsPScjYjhiOGM4JyB0cmFuc2Zvcm09J3JvdGF0ZSgtNTMgMTYzLjAgMi45KScvPjxyZWN0IHg9Jzk4LjUnIHk9JzEuMScgd2lkdGg9JzYnIGhlaWdodD0nMi42JyByeD0nLjYnIGZpbGw9JyMzZjdmZDEnIHRyYW5zZm9ybT0ncm90YXRlKC0xMCAxMDEuNSAyLjQpJy8+PGNpcmNsZSBjeD0nNDkuMicgY3k9JzcuNScgcj0nMS44JyBmaWxsPScjZTBhNTI2Jy8+PHJlY3QgeD0nMjMuMycgeT0nMi45JyB3aWR0aD0nNicgaGVpZ2h0PScyLjYnIHJ4PScuNicgZmlsbD0nIzJmOWE1YScgdHJhbnNmb3JtPSdyb3RhdGUoMTAgMjYuMyA0LjIpJy8+PHJlY3QgeD0nMTEuMScgeT0nNi42JyB3aWR0aD0nNicgaGVpZ2h0PScyLjYnIHJ4PScuNicgZmlsbD0nI2UwYTUyNicgdHJhbnNmb3JtPSdyb3RhdGUoNTcgMTQuMSA3LjkpJy8+PGNpcmNsZSBjeD0nMTEuMScgY3k9JzEwLjYnIHI9JzEuOCcgZmlsbD0nI2M4MjYxYicvPjxyZWN0IHg9JzEwNS4wJyB5PSc2LjQnIHdpZHRoPSc2JyBoZWlnaHQ9JzIuNicgcng9Jy42JyBmaWxsPScjYjhiOGM4JyB0cmFuc2Zvcm09J3JvdGF0ZSgzOCAxMDguMCA3LjcpJy8+PHJlY3QgeD0nMzQuNCcgeT0nNi41JyB3aWR0aD0nNicgaGVpZ2h0PScyLjYnIHJ4PScuNicgZmlsbD0nIzJmOWE1YScgdHJhbnNmb3JtPSdyb3RhdGUoLTM3IDM3LjQgNy44KScvPjxjaXJjbGUgY3g9JzIxLjEnIGN5PSc5LjEnIHI9JzEuOCcgZmlsbD0nI2I4YjhjOCcvPjxyZWN0IHg9JzM5LjQnIHk9JzcuNScgd2lkdGg9JzYnIGhlaWdodD0nMi42JyByeD0nLjYnIGZpbGw9JyMzZjdmZDEnIHRyYW5zZm9ybT0ncm90YXRlKDMzIDQyLjQgOC44KScvPjxyZWN0IHg9JzkwLjMnIHk9JzkuOScgd2lkdGg9JzYnIGhlaWdodD0nMi42JyByeD0nLjYnIGZpbGw9JyNjODI2MWInIHRyYW5zZm9ybT0ncm90YXRlKC0yNCA5My4zIDExLjIpJy8+PGNpcmNsZSBjeD0nMTU3LjcnIGN5PSc5LjAnIHI9JzEuOCcgZmlsbD0nI2YyYzE0ZScvPjxyZWN0IHg9JzU3LjgnIHk9JzUuNycgd2lkdGg9JzYnIGhlaWdodD0nMi42JyByeD0nLjYnIGZpbGw9JyNjODI2MWInIHRyYW5zZm9ybT0ncm90YXRlKDI4IDYwLjggNy4wKScvPjxyZWN0IHg9JzU1LjQnIHk9JzEwLjUnIHdpZHRoPSc2JyBoZWlnaHQ9JzIuNicgcng9Jy42JyBmaWxsPScjZTBhNTI2JyB0cmFuc2Zvcm09J3JvdGF0ZSgxIDU4LjQgMTEuOCknLz48Y2lyY2xlIGN4PSczNC4zJyBjeT0nNS40JyByPScxLjgnIGZpbGw9JyMzZjdmZDEnLz48cmVjdCB4PScxODcuNicgeT0nMS41JyB3aWR0aD0nNicgaGVpZ2h0PScyLjYnIHJ4PScuNicgZmlsbD0nI2I4YjhjOCcgdHJhbnNmb3JtPSdyb3RhdGUoOSAxOTAuNiAyLjgpJy8+PHJlY3QgeD0nMTcwLjYnIHk9JzMuOCcgd2lkdGg9JzYnIGhlaWdodD0nMi42JyByeD0nLjYnIGZpbGw9JyMyZjlhNWEnIHRyYW5zZm9ybT0ncm90YXRlKC0xOCAxNzMuNiA1LjEpJy8+PGNpcmNsZSBjeD0nOTkuMycgY3k9JzEwLjAnIHI9JzEuOCcgZmlsbD0nI2UwYTUyNicvPjxyZWN0IHg9JzE4NC4yJyB5PSc1LjQnIHdpZHRoPSc2JyBoZWlnaHQ9JzIuNicgcng9Jy42JyBmaWxsPScjMmY5YTVhJyB0cmFuc2Zvcm09J3JvdGF0ZSgtNTIgMTg3LjIgNi43KScvPjxyZWN0IHg9JzE0Mi4zJyB5PSczLjgnIHdpZHRoPSc2JyBoZWlnaHQ9JzIuNicgcng9Jy42JyBmaWxsPScjYjhiOGM4JyB0cmFuc2Zvcm09J3JvdGF0ZSg1OSAxNDUuMyA1LjEpJy8+PGNpcmNsZSBjeD0nMTYzLjEnIGN5PSc0LjgnIHI9JzEuOCcgZmlsbD0nIzNmN2ZkMScvPjwvc3ZnPg==") 0 0 / 200px 14px repeat-x;
+  }
+  .newyear .map-wrap::after {
+    content: ""; position: absolute; top: -30px; right: 14px; width: 46px; height: 56px; transform: rotate(16deg); pointer-events: none;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2MCcgaGVpZ2h0PSc3Micgdmlld0JveD0nMCAwIDYwIDcyJz4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdoJyB4MT0nMCcgeDI9JzEnPjxzdG9wIG9mZnNldD0nMCcgc3RvcC1jb2xvcj0nI2I5ODAwZicvPjxzdG9wIG9mZnNldD0nLjQ1JyBzdG9wLWNvbG9yPScjZmZkNzZhJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjYzk4YTEyJy8+PC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSdjJz48cGF0aCBkPSdNMzAgOCBMNTIgNjIgUTMwIDcwIDggNjJaJy8+PC9jbGlwUGF0aD48L2RlZnM+CjxwYXRoIGQ9J00zMCA4IEw1MiA2MiBRMzAgNzAgOCA2MlonIGZpbGw9J3VybCgjaCknLz4KPGcgY2xpcC1wYXRoPSd1cmwoI2MpJyBzdHJva2Utd2lkdGg9JzUnPjxwYXRoIGQ9J00wIDMwIEw2MCAxMCcgc3Ryb2tlPScjYzgyNjFiJy8+PHBhdGggZD0nTTAgNDggTDYwIDI4JyBzdHJva2U9JyMyYTNmOGYnLz48cGF0aCBkPSdNMCA2NiBMNjAgNDYnIHN0cm9rZT0nI2M4MjYxYicvPjwvZz4KPHBhdGggZD0nTTggNjIgTDEzIDU4IEwxOCA2MyBMMjMgNTggTDI4IDY0IEwzMyA1OCBMMzggNjQgTDQzIDU4IEw0OCA2MyBMNTIgNjIgUTMwIDcyIDggNjJaJyBmaWxsPScjZmZmJyBzdHJva2U9JyNkOGM3OWEnIHN0cm9rZS13aWR0aD0nLjgnLz4KPGNpcmNsZSBjeD0nMzAnIGN5PSc4JyByPSc3JyBmaWxsPScjZjRmNGZhJy8+PGNpcmNsZSBjeD0nMjcuNScgY3k9JzUuNScgcj0nMi4yJyBmaWxsPScjZmZmJy8+CjxwYXRoIGQ9J00yNC4wIDMyLjhMMjQuOCAzNC45TDI3LjAgMzUuMEwyNS4yIDM2LjRMMjUuOSAzOC42TDI0LjAgMzcuM0wyMi4xIDM4LjZMMjIuOCAzNi40TDIxLjAgMzUuMEwyMy4yIDM0LjlaJyBmaWxsPScjZmZmNmNmJy8+PHBhdGggZD0nTTM2LjAgNDcuNEwzNi42IDQ5LjFMMzguNSA0OS4yTDM3LjAgNTAuM0wzNy41IDUyLjFMMzYuMCA1MS4xTDM0LjUgNTIuMUwzNS4wIDUwLjNMMzMuNSA0OS4yTDM1LjQgNDkuMVonIGZpbGw9JyNmZmY2Y2YnLz48L3N2Zz4=") center / contain no-repeat; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25));
+  }
+  .ny { display: none; }
+  .newyear .ny { display: flex; align-items: flex-end; justify-content: center; gap: 16px; margin: 0 0 8px; --drop: -120px; }
+  .ny-stage { position: relative; width: 62px; height: 92px; flex: none; }
+  .ny-pole { position: absolute; left: 50%; top: -60px; bottom: 30px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: linear-gradient(rgba(255,240,200,0), #e3b44a); }
+  .ny-ball { position: absolute; left: 0; bottom: 0; width: 62px; filter: drop-shadow(0 0 12px rgba(255,205,90,.8)); animation: ny-drop 3.2s cubic-bezier(.35,.1,.35,1) .3s both; }
+  .ny-ball svg { display: block; width: 100%; height: auto; }
+  .ny-ball .glint { animation: glint 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ny-ball .g2 { animation-delay: -.6s; } .ny-ball .g3 { animation-delay: -1.2s; }
+  @keyframes glint { 0%, 100% { opacity: 0; scale: .4; } 50% { opacity: 1; scale: 1; } }
+  @keyframes ny-drop { from { transform: translateY(var(--drop)); } to { transform: none; } }
+  .ny-text { margin: 0 0 6px; text-align: left; line-height: 1; animation: rise .7s ease-out 3.4s both; }
+  .ny-text span { display: block; font-family: "Fraunces", serif; font-size: 1.15rem; color: var(--gold-soft); margin-bottom: 4px; }
+  .ny-text b {
+    display: block; font-family: "Fraunces", serif; font-weight: 800; font-size: 3.1rem; letter-spacing: .02em;
+    background: linear-gradient(100deg, #c98a12 0%, #ffe9a3 22%, #e0a526 42%, #fff6cf 58%, #c98a12 78%, #ffe9a3 100%) 0 0 / 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: ny-shine 5s linear infinite;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.35));
+  }
+  @keyframes ny-shine { to { background-position: -250% 0; } }
+  @media (min-width: 1000px) {
+    .newyear .ny { position: absolute; right: 0; top: -40px; flex-direction: column; align-items: center; gap: 14px; --drop: -230px; }
+    .newyear .ny-stage { width: 120px; height: 250px; }
+    .newyear .ny-ball { width: 120px; }
+    .newyear .ny-text { text-align: center; }
+    .newyear .ny-text span { font-size: 1.5rem; }
+    .newyear .ny-text b { font-size: 4.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ny-ball, .ny-ball .glint, .ny-text, .ny-text b { animation: none; } }
   /* ---------- Find us ---------- */
   .map { width: 100%; height: 260px; border: 0; border-radius: var(--radius); margin: 18px 0 14px; box-shadow: var(--shadow); background: #eadfcd; }
   .addr { font-size: 1.15rem; font-weight: 700; margin: 0 0 14px; }
@@ -513,7 +556,7 @@
     .hero::before { background-position: 75% 40%; }
     .hero > .wrap > * { max-width: 600px; }
     .logo-wrap { width: 520px; margin: 0; }
-    .holiday .logo-wrap { width: 480px; margin: 18px 0 20px 24px; }
+    .decor .logo-wrap { width: 480px; margin: 18px 0 20px 24px; }
     .tagline { font-size: 1.6rem; }
     .since { font-size: 1.1rem; }
     .actions { margin: 0; }
@@ -1362,19 +1405,25 @@ const nextOpen = () => {
 };
 $("#statusText").textContent = h ? `Open today ${fmt(h[0])} – ${fmt(h[1])}` : `Closed today · Open ${nextOpen()}`;
 
-// Holiday decorations: garland + light snowfall over the hero, only while the holiday schedule is on
-if (holidayOn) {
-  document.documentElement.classList.add("holiday");
+// Seasonal decorations, every year (any date can be previewed with ?asof=YYYY-MM-DD):
+//   Christmas  Dec 1 - Dec 30   lights, garland, snow, holly, snow on the review cards, bow on the map
+//   New Year   Dec 31 - Jan 2   ball drop, fireworks, gold lights, champagne, confetti, party hat
+const md = todayIso.slice(5);
+const theme = md >= "12-01" && md <= "12-30" ? "holiday" : (md === "12-31" || md <= "01-02") ? "newyear" : null;
+if (theme) {
+  document.documentElement.classList.add("decor", theme);
+  const ny = theme === "newyear";
 
   // Christmas light strings: a wire plus bulbs pointing outward (angle 0 = pointing up)
-  const colors = ["#ff4a3d", "#ffc83a", "#3fd16b", "#4aa8ff"];
+  const colors = ny ? ["#ffd24a", "#fff3c4", "#ffb52e", "#f4f4ff"] : ["#ff4a3d", "#ffc83a", "#3fd16b", "#4aa8ff"];
+  const wireColors = ny ? ["#4a3108", "#a8740e"] : ["#123620", "#2c6a3c"];
   document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${colors.map((c, i) => `<radialGradient id="lg${i}"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join("")}</defs></svg>`);
-  const wireSvg = (d, w) => `<path d="${d}" fill="none" stroke="#123620" stroke-width="${w}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#2c6a3c" stroke-width="${w * .3}" stroke-linejoin="round"/>`;
+  const wireSvg = (d, w) => `<path d="${d}" fill="none" stroke="${wireColors[0]}" stroke-width="${w}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${wireColors[1]}" stroke-width="${w * .3}" stroke-linejoin="round"/>`;
   const bulb = (x, y, ang, i, k) => {
     const ci = i % 4, p = `p${i % 3}`;
     return `<g transform="translate(${x} ${y}) rotate(${ang + (i % 2 ? 8 : -8)}) scale(${k})">
       <circle class="glow ${p}" cx="0" cy="-22" r="30" fill="url(#lg${ci})"/>
-      <rect x="-5" y="-8" width="10" height="10" rx="2" fill="#1d4a2a"/>
+      <rect x="-5" y="-8" width="10" height="10" rx="2" fill="${wireColors[0]}"/>
       <path class="glass ${p}" d="M-7 -8 C-10 -17 -6 -30 0 -35 C6 -30 10 -17 7 -8 Z" fill="${colors[ci]}"/>
       <path d="M-3 -12 C-4.5 -18 -2.5 -25 0 -28" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
   };
@@ -1403,14 +1452,57 @@ if (holidayOn) {
       + Array.from({ length: n }, (_, i) => { const [x, y, a] = pts[Math.floor(i * step + step / 2)]; return bulb(x.toFixed(1), y.toFixed(1), a, i, .46); }).join("");
   };
   new ResizeObserver(drawPhotoLights).observe(frame);
+  // New Year: the ball drops beside "Happy New Year {year}", then fireworks
+  const year = vt.getFullYear() + (vt.getMonth() === 11 ? 1 : 0);
+  if (ny) document.querySelector(".hero .wrap").insertAdjacentHTML("afterbegin",
+    `<div class="ny"><div class="ny-stage" aria-hidden="true"><i class="ny-pole"></i><div class="ny-ball"><svg viewBox="0 0 100 104"><defs><radialGradient id="nyb" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf0"/><stop offset=".28" stop-color="#ffe08a"/><stop offset=".7" stop-color="#d9981c"/><stop offset="1" stop-color="#7a4d08"/></radialGradient><clipPath id="nyc"><circle cx="50" cy="54" r="46"/></clipPath></defs><rect x="43" y="0" width="14" height="10" rx="3" fill="#b98420"/><circle cx="50" cy="54" r="46" fill="url(#nyb)"/><g clip-path="url(#nyc)"><g fill="none" stroke="#fff4c8" stroke-opacity=".55" stroke-width="1.3"><ellipse cx="50" cy="54" rx="14" ry="46"/><ellipse cx="50" cy="54" rx="30" ry="46"/><ellipse cx="50" cy="54" rx="42" ry="46"/><path d="M0 24 Q50 30 100 24M0 39 Q50 45 100 39M0 54 Q50 60 100 54M0 69 Q50 75 100 69M0 84 Q50 90 100 84"/></g><g opacity=".55"><rect x="26" y="40" width="8" height="8" fill="#ff7a6a" transform="rotate(10 30 44)"/><rect x="62" y="60" width="8" height="8" fill="#7ab8ff" transform="rotate(-8 66 64)"/><rect x="40" y="72" width="8" height="8" fill="#fff" transform="rotate(6 44 76)"/><rect x="66" y="30" width="7" height="7" fill="#fff"/><rect x="18" y="62" width="7" height="7" fill="#7ab8ff"/></g></g><ellipse cx="36" cy="34" rx="12" ry="8" fill="#fff" opacity=".45"/><g fill="#fff"><path class="glint g1" d="M0 -9 L1.8 -1.8 L9 0 L1.8 1.8 L0 9 L-1.8 1.8 L-9 0 L-1.8 -1.8Z" transform="translate(30 30)"/><path class="glint g2" d="M0 -7 L1.4 -1.4 L7 0 L1.4 1.4 L0 7 L-1.4 1.4 L-7 0 L-1.4 -1.4Z" transform="translate(72 52)"/><path class="glint g3" d="M0 -6 L1.2 -1.2 L6 0 L1.2 1.2 L0 6 L-1.2 1.2 L-6 0 L-1.2 -1.2Z" transform="translate(46 84)"/></g></svg></div></div><p class="ny-text"><span>Happy New Year</span><b>${year}</b></p></div>`);
+
   const canvas = document.querySelector(".hero .snow"), hero = canvas.parentElement, ctx = canvas.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let flakes = [], running = false, W = 0, H = 0;
+  // fireworks: rockets rise to a peak and burst into sparks; flakes become slow gold glitter
+  const pal = ["#ffd76a", "#fff3c4", "#ff6a55", "#7cc0ff", "#ffffff", "#ffb347", "#c6a2ff"];
+  let rockets = [], sparks = [], nextLaunch = 0;
+  const launch = () => {
+    const ty = H * (.08 + Math.random() * .32), g = .05;
+    rockets.push({ x: W * (.1 + Math.random() * .8), y: H, vx: (Math.random() - .5) * .8, vy: -Math.sqrt(2 * g * (H - ty)), c: pal[Math.floor(Math.random() * pal.length)] });
+  };
+  const burst = (r) => {
+    const n = 46 + Math.floor(Math.random() * 30), sp = Math.max(.8, Math.min(1.5, H / 520)), c2 = Math.random() < .4 ? pal[Math.floor(Math.random() * pal.length)] : r.c;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * 6.283 + Math.random() * .2, v = (1.1 + Math.random() * 2.3) * sp;
+      sparks.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, d: .011 + Math.random() * .009, c: i % 3 ? r.c : c2 });
+    }
+  };
+  const fireworks = (now) => {
+    ctx.clearRect(0, 0, W, H);
+    if (now > nextLaunch) { launch(); nextLaunch = now + 700 + Math.random() * 1400; }
+    ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+    rockets = rockets.filter((r) => {
+      r.x += r.vx; r.y += r.vy; r.vy += .05;
+      ctx.globalAlpha = .9; ctx.strokeStyle = r.c; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - r.vx * 5, r.y - r.vy * 5); ctx.stroke();
+      if (r.vy >= -.4) { burst(r); return false; }
+      return true;
+    });
+    sparks = sparks.filter((p) => {
+      p.px = p.x; p.py = p.y; p.vx *= .984; p.vy = p.vy * .984 + .035; p.x += p.vx; p.y += p.vy; p.life -= p.d;
+      ctx.globalAlpha = Math.max(0, p.life); ctx.strokeStyle = p.c; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(p.px - p.vx * 2, p.py - p.vy * 2); ctx.lineTo(p.x, p.y); ctx.stroke();
+      return p.life > 0;
+    });
+    ctx.globalCompositeOperation = "source-over";
+    for (const f of flakes) {
+      f.y += f.v * .5; f.p += .05; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+      ctx.globalAlpha = f.a * (.5 + .5 * Math.sin(f.p)); ctx.fillStyle = "#ffd76a"; ctx.fillRect(f.x, f.y, f.r * 1.2, f.r * 1.2);
+    }
+  };
+  if (ny && !still) setTimeout(() => { launch(); launch(); setTimeout(launch, 250); }, 3400); // as the ball lands
   const size = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = hero.clientWidth; H = hero.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(70, Math.round(W / 9));
+    const n = ny ? Math.min(36, Math.round(W / 18)) : Math.min(70, Math.round(W / 9));
     flakes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 2,
       v: 0.25 + Math.random() * 0.55, a: 0.35 + Math.random() * 0.45, p: Math.random() * 6.28 }));
   };
@@ -1418,10 +1510,10 @@ if (holidayOn) {
     ctx.clearRect(0, 0, W, H);
     for (const f of flakes) {
       if (move) { f.y += f.v; f.p += 0.01; f.x += Math.sin(f.p) * 0.3; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } }
-      ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = ny ? "#ffd76a" : "#fff"; ctx.fill();
     }
   };
-  const tick = () => { if (!running) return; draw(true); requestAnimationFrame(tick); };
+  const tick = (now) => { if (!running) return; if (ny) fireworks(now || 0); else draw(true); requestAnimationFrame(tick); };
   size(); draw(false);
   addEventListener("resize", () => { size(); draw(false); });
   if (!still) {

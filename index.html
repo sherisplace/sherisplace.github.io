@@ -111,6 +111,24 @@
     background: url("images/storefront.webp") 30% center / cover no-repeat;
   }
   .hero > .wrap { position: relative; }
+
+  /* ---------- Holiday decorations (only while the holiday schedule is on; see HOLIDAY) ---------- */
+  .garland, .snow { display: none; }
+  .holiday .garland {
+    display: block; position: absolute; top: 0; left: 0; right: 0; height: 40px; z-index: 2; pointer-events: none;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNDAnIGhlaWdodD0nNDAnIHZpZXdCb3g9JzAgMCAxNDAgNDAnPiA8cGF0aCBkPSdNLTIgNCBRNzAgNDAgMTQyIDQnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzE2M2EyMicgc3Ryb2tlLXdpZHRoPScxMScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+IDxwYXRoIGQ9J00tMiA0IFE3MCA0MCAxNDIgNCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjMjQ1NTJmJyBzdHJva2Utd2lkdGg9JzcnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWRhc2hhcnJheT0nMiAzJy8+IDxwYXRoIGQ9J00tMiAyIFE3MCAzNiAxNDIgMicgZmlsbD0nbm9uZScgc3Ryb2tlPScjMmY2YjNhJyBzdHJva2Utd2lkdGg9JzInIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWRhc2hhcnJheT0nMSA0Jy8+IDxnIHN0cm9rZT0nIzE2M2EyMicgc3Ryb2tlLXdpZHRoPScxJz48bGluZSB4MT0nMzUnIHkxPScxNScgeDI9JzM1JyB5Mj0nMTknLz48bGluZSB4MT0nNzAnIHkxPScyMScgeDI9JzcwJyB5Mj0nMjUnLz48bGluZSB4MT0nMTA1JyB5MT0nMTUnIHgyPScxMDUnIHkyPScxOScvPjwvZz4gPGNpcmNsZSBjeD0nMzUnIGN5PScyMicgcj0nNCcgZmlsbD0nI0Y0QjMyNCcvPjxjaXJjbGUgY3g9JzMzLjYnIGN5PScyMC42JyByPScxLjInIGZpbGw9JyNmZmY2ZDgnLz4gPGNpcmNsZSBjeD0nNzAnIGN5PScyOCcgcj0nNCcgZmlsbD0nI0M4MjYxQicvPjxjaXJjbGUgY3g9JzY4LjYnIGN5PScyNi42JyByPScxLjInIGZpbGw9JyNmZmI0YTgnLz4gPGNpcmNsZSBjeD0nMTA1JyBjeT0nMjInIHI9JzQnIGZpbGw9JyNGNEIzMjQnLz48Y2lyY2xlIGN4PScxMDMuNicgY3k9JzIwLjYnIHI9JzEuMicgZmlsbD0nI2ZmZjZkOCcvPiA8ZyBmaWxsPScjYjMyNjFlJz48Y2lyY2xlIGN4PScwJyBjeT0nNycgcj0nMy4yJy8+PGNpcmNsZSBjeD0nLTQnIGN5PScxMCcgcj0nMycvPjxjaXJjbGUgY3g9JzQnIGN5PScxMCcgcj0nMycvPiA8Y2lyY2xlIGN4PScxNDAnIGN5PSc3JyByPSczLjInLz48Y2lyY2xlIGN4PScxMzYnIGN5PScxMCcgcj0nMycvPjxjaXJjbGUgY3g9JzE0NCcgY3k9JzEwJyByPSczJy8+PC9nPiA8L3N2Zz4=") repeat-x center top / 140px 40px;
+    filter: drop-shadow(0 3px 3px rgba(0,0,0,.35));
+  }
+  .drift { display: none; }
+  .holiday .drift {
+    display: block; position: absolute; left: 0; right: 0; bottom: -1px; height: 60px; z-index: 2; pointer-events: none;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc3MjAnIGhlaWdodD0nNjAnIHZpZXdCb3g9JzAgMCA3MjAgNjAnPiA8ZGVmcz4gPGxpbmVhckdyYWRpZW50IGlkPSdmJyB4MT0nMCcgeTE9JzAnIHgyPScwJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjZmZmZmZmJy8+PHN0b3Agb2Zmc2V0PScuNScgc3RvcC1jb2xvcj0nI2ZkZjlmMicvPjxzdG9wIG9mZnNldD0nMScgc3RvcC1jb2xvcj0nI0ZCRjRFOCcvPjwvbGluZWFyR3JhZGllbnQ+IDxsaW5lYXJHcmFkaWVudCBpZD0nYicgeDE9JzAnIHkxPScwJyB4Mj0nMCcgeTI9JzEnPjxzdG9wIG9mZnNldD0nMCcgc3RvcC1jb2xvcj0nI2VlZjBmMycvPjxzdG9wIG9mZnNldD0nMScgc3RvcC1jb2xvcj0nI2Y2ZjFlOCcvPjwvbGluZWFyR3JhZGllbnQ+IDwvZGVmcz4gPHBhdGggZD0nTTAgMjYgQzQwIDE0IDgwIDEyIDEyMCAyMCBDMTYwIDI4IDE5MCAyNCAyMzAgMTQgQzI3MCA2IDMxMCAxMCAzNTAgMjIgQzM4MCAzMCA0MjAgMjggNDYwIDE2IEM1MDAgNiA1NDAgOCA1ODAgMjAgQzYyMCAzMCA2NjAgMzAgNzIwIDI2IEw3MjAgNjAgTDAgNjAgWicgZmlsbD0ndXJsKCNiKScgb3BhY2l0eT0nLjg1Jy8+IDxwYXRoIGQ9J00wIDMyIEMzMCAyNCA2MCAxOCA5NiAyNCBDMTMwIDMwIDE1MCAzNiAxOTAgMzAgQzIzMCAyNCAyNTAgMTQgMjk2IDE2IEMzNDAgMTggMzYwIDMyIDQwMCAzNCBDNDQwIDM2IDQ3MCAyNiA1MTAgMjIgQzU2MCAxOCA1OTAgMjggNjMwIDMyIEM2NzAgMzYgNzAwIDM0IDcyMCAzMiBMNzIwIDYwIEwwIDYwIFonIGZpbGw9J3VybCgjZiknLz4gPHBhdGggZD0nTTAgMzIgQzMwIDI0IDYwIDE4IDk2IDI0IEMxMzAgMzAgMTUwIDM2IDE5MCAzMCBDMjMwIDI0IDI1MCAxNCAyOTYgMTYgQzM0MCAxOCAzNjAgMzIgNDAwIDM0IEM0NDAgMzYgNDcwIDI2IDUxMCAyMiBDNTYwIDE4IDU5MCAyOCA2MzAgMzIgQzY3MCAzNiA3MDAgMzQgNzIwIDMyJyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmZmZmYnIHN0cm9rZS13aWR0aD0nMicvPiA8L3N2Zz4=") repeat-x left bottom / 720px 60px;
+    filter: drop-shadow(0 -2px 3px rgba(0,0,0,.18));
+  }
+  .holiday .hero { padding-bottom: 88px; }
+  .holiday .snow { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .holiday .hero { padding-top: 54px; }
+  @media (min-width: 1000px) { .holiday .hero { padding-top: 86px; padding-bottom: 104px; } }
   .logo-wrap { position: relative; width: min(92%, 440px); margin: 0 auto; }
   .hero-logo { width: 100%; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
 
@@ -512,6 +530,9 @@
 
   <!-- HERO -->
   <section class="hero">
+    <div class="garland" aria-hidden="true"></div>
+    <canvas class="snow" aria-hidden="true"></canvas>
+    <div class="drift" aria-hidden="true"></div>
     <div class="wrap">
       <h1 class="sr-only">Sheri's Place — Family Restaurant in Springfield, Vermont</h1>
       <div class="logo-wrap"><img class="hero-logo" src="images/logo.webp" alt="Sheri's" width="1774" height="887" fetchpriority="high"></div>
@@ -1303,6 +1324,37 @@ const nextOpen = () => {
   }
 };
 $("#statusText").textContent = h ? `Open today ${fmt(h[0])} – ${fmt(h[1])}` : `Closed today · Open ${nextOpen()}`;
+
+// Holiday decorations: garland + light snowfall over the hero, only while the holiday schedule is on
+if (holidayOn) {
+  document.documentElement.classList.add("holiday");
+  const canvas = document.querySelector(".hero .snow"), hero = canvas.parentElement, ctx = canvas.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let flakes = [], running = false, W = 0, H = 0;
+  const size = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(70, Math.round(W / 9));
+    flakes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 2,
+      v: 0.25 + Math.random() * 0.55, a: 0.35 + Math.random() * 0.45, p: Math.random() * 6.28 }));
+  };
+  const draw = (move) => {
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      if (move) { f.y += f.v; f.p += 0.01; f.x += Math.sin(f.p) * 0.3; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } }
+      ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "#fff"; ctx.fill();
+    }
+  };
+  const tick = () => { if (!running) return; draw(true); requestAnimationFrame(tick); };
+  size(); draw(false);
+  addEventListener("resize", () => { size(); draw(false); });
+  if (!still) {
+    // only animate while the hero is on screen and the tab is visible (saves battery)
+    new IntersectionObserver(([e]) => { const on = e.isIntersecting && !document.hidden; if (on && !running) { running = true; tick(); } else if (!on) running = false; }).observe(hero);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) running = false; else if (!running) { running = true; tick(); } });
+  }
+}
 
 // Holiday pop-up: the schedule text lives in the #holidaySheet markup (Matt's exact wording)
 if (holidayOn) {

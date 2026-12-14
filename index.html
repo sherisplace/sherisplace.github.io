@@ -30,6 +30,10 @@
     "opens": "17:00",
     "closes": "20:00"
   }],
+  "specialOpeningHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "validFrom": "2026-12-21", "validThrough": "2026-12-23", "opens": "17:00", "closes": "20:00"},
+    {"@type": "OpeningHoursSpecification", "validFrom": "2026-12-24", "validThrough": "2026-12-26", "opens": "00:00", "closes": "00:00"}
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "30 Main St",
@@ -304,6 +308,17 @@
     font: 800 1.4rem/1 "Nunito", sans-serif; cursor: pointer;
   }
   .sheet .hours { margin-top: 14px; }
+  .hours small.hol { display: block; font-weight: 600; font-size: .78rem; color: var(--red); }
+  .hol-link {
+    display: block; width: 100%; margin-top: 12px; padding: 12px 16px; border-radius: 12px; cursor: pointer;
+    background: var(--gold-soft); border: 2px solid var(--gold); color: var(--brick-dark); font: 800 1rem "Nunito", sans-serif;
+  }
+  .hol-group { margin-top: 16px; }
+  .hol-group h3 { font-size: 1.15rem; color: var(--brick); margin-bottom: 6px; }
+  .hol-group ul { margin: 0; padding: 0; list-style: none; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; }
+  .hol-group li { padding: 10px 14px; border-bottom: 1px solid var(--line); font-weight: 700; }
+  .hol-group li:last-child { border-bottom: 0; }
+  .hol-ok { width: 100%; margin-top: 18px; }
 
   /* Desktop: pop-ups sit in the middle of the screen and fade in instead of sliding up */
   @media (min-width: 760px) {
@@ -680,7 +695,18 @@
     <h2 id="sheetTitle">Hours</h2>
     <button class="sheet-close" type="button" aria-label="Close">&times;</button>
   </div>
+  <button class="hol-link" id="holidayLink" type="button" hidden>See our Christmas hours</button>
   <table class="hours"><tbody class="js-hours"></tbody></table>
+</div></dialog>
+
+<dialog class="sheet" id="holidaySheet" aria-labelledby="holidayTitle"><div class="sheet-body">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="holidayTitle">Christmas Hours</h2>
+    <button class="sheet-close" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div id="holidayList"></div>
+  <button class="btn btn-brick hol-ok" type="button" onclick="closeSheet(this.closest('dialog'))">Got it</button>
 </div></dialog>
 
 <footer>
@@ -708,6 +734,28 @@ const HOURS = {
   Thursday:  ["17:00", "20:00"],
   Friday:    ["17:00", "20:00"],
   Saturday:  ["17:00", "20:00"],
+};
+
+/* =====================================================================
+   HOLIDAY HOURS (Christmas 2026). Dates listed here replace the regular
+   hours above on that exact day; every other day uses the regular hours.
+   From popupFrom through until, the "Christmas Hours" pop-up opens once
+   per visit and the hours tables show real dates. After until, it all
+   switches back to the regular hours by itself.
+   Preview any day: https://sherisplacevt.com/?asof=2026-12-24
+   ===================================================================== */
+const HOLIDAY = {
+  name: "Christmas Hours",
+  popupFrom: "2026-12-14",
+  until: "2027-01-02",
+  dates: {
+    "2026-12-21": ["17:00", "20:00"],
+    "2026-12-22": ["17:00", "20:00"],
+    "2026-12-23": ["17:00", "20:00"],
+    "2026-12-24": null,
+    "2026-12-25": null,
+    "2026-12-26": null,
+  },
 };
 
 /* =====================================================================
@@ -1191,23 +1239,64 @@ const fmt = (hm) => {
   const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
   return m ? `${h}:${String(m).padStart(2, "0")} ${ap}` : `${h} ${ap}`;
 };
-const vt = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+// "?asof=2026-12-24" previews the site as of that date (hours, events, holiday pop-up)
+const asof = new URLSearchParams(location.search).get("asof");
+const vt = /^\d{4}-\d{2}-\d{2}$/.test(asof || "")
+  ? new Date(asof + "T12:00:00")
+  : new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
 const today = DAYS[vt.getDay()];
 
-const rows = DAYS.map((d) => `
+// Dates as "YYYY-MM-DD" in Vermont, and the hours for any date (holiday overrides win)
+const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const hoursFor = (d) => (isoOf(d) in HOLIDAY.dates ? HOLIDAY.dates[isoOf(d)] : HOURS[DAYS[d.getDay()]]);
+const span = (h) => (h ? `${fmt(h[0])} – ${fmt(h[1])}` : "Closed");
+const todayIso = isoOf(vt);
+const holidayOn = todayIso >= HOLIDAY.popupFrom && todayIso <= HOLIDAY.until;
+
+// Hours tables: regular weekdays normally; the next 7 real dates while the holiday schedule is on
+const rows = holidayOn
+  ? [0, 1, 2, 3, 4, 5, 6].map((i) => {
+      const d = addDays(vt, i), special = isoOf(d) in HOLIDAY.dates;
+      const label = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      return `<tr class="${i === 0 ? "today" : ""}"><td>${label}${i === 0 ? " (today)" : ""}</td>
+        <td>${span(hoursFor(d))}${special ? `<small class="hol">${hoursFor(d) ? "Christmas week" : "Closed for Christmas"}</small>` : ""}</td></tr>`;
+    }).join("")
+  : DAYS.map((d) => `
   <tr class="${d === today ? "today" : ""}"><td>${d}${d === today ? " (today)" : ""}</td>
-  <td>${HOURS[d] ? fmt(HOURS[d][0]) + " – " + fmt(HOURS[d][1]) : "Closed"}</td></tr>`).join("");
+  <td>${span(HOURS[d])}</td></tr>`).join("");
 document.querySelectorAll(".js-hours").forEach((tb) => tb.innerHTML = rows);
 
-const h = HOURS[today];
+const h = hoursFor(vt);
 // On closed days, say when we're open next (e.g. "Closed today · Open Wednesday 5 PM")
 const nextOpen = () => {
-  for (let i = 1; i <= 7; i++) {
-    const d = DAYS[(vt.getDay() + i) % 7];
-    if (HOURS[d]) return `${i === 1 ? "tomorrow" : d} ${fmt(HOURS[d][0])}`;
+  for (let i = 1; i <= 14; i++) {
+    const d = addDays(vt, i), hh = hoursFor(d);
+    if (!hh) continue;
+    const when = i === 1 ? "tomorrow" : i < 7 ? DAYS[d.getDay()] : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    return `${when} ${fmt(hh[0])}`;
   }
 };
 $("#statusText").textContent = h ? `Open today ${fmt(h[0])} – ${fmt(h[1])}` : `Closed today · Open ${nextOpen()}`;
+
+// Holiday pop-up: built from HOLIDAY above so the list always matches the real hours
+if (holidayOn) {
+  const fullDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const groups = [];
+  const add = (title, iso) => { let g = groups.find((x) => x.title === title); if (!g) groups.push(g = { title, days: [] }); g.days.push(fullDate(iso)); };
+  for (const [iso, hh] of Object.entries(HOLIDAY.dates).sort()) add(hh ? `Open ${span(hh)}` : "Closed", iso);
+  // after the last holiday date, list the regular-hours days until the schedule ends
+  const lastHoliday = Object.keys(HOLIDAY.dates).sort().at(-1);
+  for (let d = addDays(new Date(lastHoliday + "T12:00:00"), 1); isoOf(d) <= HOLIDAY.until; d = addDays(d, 1)) {
+    const hh = HOURS[DAYS[d.getDay()]];
+    if (hh) add(`Back to regular hours, ${span(hh)}`, isoOf(d));
+  }
+  $("#holidayTitle").textContent = HOLIDAY.name;
+  $("#holidayList").innerHTML = groups.map((g) => `
+    <div class="hol-group"><h3>${g.title}</h3><ul>${g.days.map((d) => `<li>${d}</li>`).join("")}</ul></div>`).join("");
+  $("#holidayLink").hidden = false;
+  $("#holidayLink").addEventListener("click", () => { closeSheet($("#hoursSheet")); setTimeout(() => $("#holidaySheet").showModal(), 240); });
+}
 
 // Pop-ups (hours + events) slide up from the bottom
 function closeSheet(sheet) {
@@ -1343,6 +1432,18 @@ if (params.has("qr")) {
   } else if (!seen) {
     setTimeout(() => welcome.showModal(), 1200); // after the logo writes itself in
   }
+}
+
+// Christmas hours pop-up: opens once per visit while the holiday schedule is on
+// (QR scans get the welcome pop-up instead; the Christmas hours are in the hours pop-up for them)
+if (holidayOn) {
+  let shown = false;
+  try { shown = sessionStorage.getItem("holidaySeen") === HOLIDAY.until; } catch {}
+  if (!shown) setTimeout(() => {
+    if (document.querySelector("dialog[open]")) return;   // another pop-up (e.g. the QR welcome) is showing
+    $("#holidaySheet").showModal();
+    try { sessionStorage.setItem("holidaySeen", HOLIDAY.until); } catch {}
+  }, 1500);
 }
 
 $("#yr").textContent = new Date().getFullYear();

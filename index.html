@@ -320,6 +320,17 @@
   .hol-group li:last-child { border-bottom: 0; }
   .hol-ok { width: 100%; margin-top: 18px; }
 
+  /* Centered pop-up that fades in on every screen size (used for the holiday hours) */
+  .sheet.center-pop {
+    inset: 0; margin: auto; width: calc(100% - 32px); max-width: 440px; height: fit-content; max-height: calc(100dvh - 48px);
+    border-radius: 22px; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,.3);
+  }
+  .sheet.center-pop .sheet-body { padding: 22px 22px 24px; }
+  .sheet.center-pop[open] { animation: center-in .28s ease-out; }
+  .sheet.center-pop.closing { animation: center-out .2s ease-in forwards; }
+  @keyframes center-in { from { opacity: 0; transform: scale(.96); } }
+  @keyframes center-out { to { opacity: 0; transform: scale(.96); } }
+
   /* Desktop: pop-ups sit in the middle of the screen and fade in instead of sliding up */
   @media (min-width: 760px) {
     .sheet {
@@ -699,8 +710,7 @@
   <table class="hours"><tbody class="js-hours"></tbody></table>
 </div></dialog>
 
-<dialog class="sheet" id="holidaySheet" aria-labelledby="holidayTitle"><div class="sheet-body">
-  <div class="grab" aria-hidden="true"></div>
+<dialog class="sheet center-pop" id="holidaySheet" aria-labelledby="holidayTitle"><div class="sheet-body">
   <div class="sheet-head">
     <h2 id="holidayTitle">Christmas Hours</h2>
     <button class="sheet-close" type="button" aria-label="Close">&times;</button>

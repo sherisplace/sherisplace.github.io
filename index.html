@@ -296,6 +296,27 @@
   .rcard small { color: var(--muted); font-weight: 600; display: block; }
   .rcard .go { margin-left: auto; color: var(--red); font-weight: 800; white-space: nowrap; }
 
+  /* ---------- Christmas accents down the page (only while the holiday schedule is on) ---------- */
+  .holiday main h2::after {
+    content: ""; display: inline-block; width: 46px; height: 28px; margin-left: 8px; vertical-align: -2px;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1NicgaGVpZ2h0PSczNCcgdmlld0JveD0nMCAwIDU2IDM0Jz4KPGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMjYgMTgpIHJvdGF0ZSgyMDApJz48cGF0aCBkPSdNMCAwIFEyLjggLTEuNCA1LjUgLTYuMyBROC4yIC0zLjIgMTEuMCAtOC4wIFExMy44IC0zLjIgMTYuNSAtNi4zIFExOS4yIC0xLjQgMjIuMCAtMC4wIFExOS4yIDEuNCAxNi41IDYuMyBRMTMuOCAzLjIgMTEuMCA4LjAgUTguMiAzLjIgNS41IDYuMyBRMi44IDEuNCAwLjAgMC4wWicgZmlsbD0nIzFmNWMzMicgc3Ryb2tlPScjMTIzYTIwJyBzdHJva2Utd2lkdGg9JzEnLz48cGF0aCBkPSdNMSAwIEwyMCAwJyBzdHJva2U9JyM0ZjhmNWMnIHN0cm9rZS13aWR0aD0nMScvPjwvZz4KPGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMzAgMTgpIHJvdGF0ZSgtMjApJz48cGF0aCBkPSdNMCAwIFEyLjggLTEuNCA1LjUgLTYuMyBROC4yIC0zLjIgMTEuMCAtOC4wIFExMy44IC0zLjIgMTYuNSAtNi4zIFExOS4yIC0xLjQgMjIuMCAtMC4wIFExOS4yIDEuNCAxNi41IDYuMyBRMTMuOCAzLjIgMTEuMCA4LjAgUTguMiAzLjIgNS41IDYuMyBRMi44IDEuNCAwLjAgMC4wWicgZmlsbD0nIzJhNmUzZCcgc3Ryb2tlPScjMTIzYTIwJyBzdHJva2Utd2lkdGg9JzEnLz48cGF0aCBkPSdNMSAwIEwyMCAwJyBzdHJva2U9JyM1YzllNjgnIHN0cm9rZS13aWR0aD0nMScvPjwvZz4KPGNpcmNsZSBjeD0nMjQnIGN5PScxNScgcj0nNScgZmlsbD0nI2M4MjYxYicvPjxjaXJjbGUgY3g9JzMzJyBjeT0nMTQnIHI9JzUnIGZpbGw9JyNiMzIwMWEnLz48Y2lyY2xlIGN4PScyOC41JyBjeT0nMjEnIHI9JzUnIGZpbGw9JyNkNDJmMjInLz4KPGNpcmNsZSBjeD0nMjIuNScgY3k9JzEzLjUnIHI9JzEuNScgZmlsbD0nI2ZmYjRhOCcvPjxjaXJjbGUgY3g9JzMxLjUnIGN5PScxMi41JyByPScxLjUnIGZpbGw9JyNmZmI0YTgnLz48Y2lyY2xlIGN4PScyNycgY3k9JzE5LjUnIHI9JzEuNScgZmlsbD0nI2ZmYjRhOCcvPjwvc3ZnPg==") center / contain no-repeat;
+  }
+  .holiday .rcard { position: relative; }
+  .holiday .rcard::before {
+    content: ""; position: absolute; left: -2px; right: -2px; top: -8px; height: 16px; pointer-events: none;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nMTgnIHZpZXdCb3g9JzAgMCA0MDAgMTgnIHByZXNlcnZlQXNwZWN0UmF0aW89J25vbmUnPgo8cGF0aCBkPSdNMCAxMiBDMTIgMiAzMCAxIDQ2IDYgQzYwIDEwIDc0IDMgOTYgNCBDMTIwIDUgMTI4IDExIDE1MCA4IEMxNzAgNSAxODIgMSAyMDYgMyBDMjI4IDUgMjM2IDEwIDI1OCA5IEMyODAgOCAyOTAgMiAzMTQgMyBDMzM2IDQgMzQ0IDEwIDM2NCA4IEMzODAgNiAzOTIgMyA0MDAgOCBMNDAwIDE0IEMzODAgMTcgMzYwIDEzIDM0MCAxNSBDMzEwIDE4IDI5MCAxMyAyNjAgMTUgQzIzMCAxNyAyMDAgMTMgMTcwIDE1IEMxNDAgMTcgMTEwIDEzIDgwIDE1IEM1MCAxNyAyNCAxMyAwIDE2WicgZmlsbD0nI2ZmZmZmZicvPjwvc3ZnPg==") 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 1px 1px rgba(80,40,20,.18));
+  }
+  .map-wrap { position: relative; }
+  .holiday .map-wrap::after {
+    content: ""; position: absolute; top: -10px; left: 50%; width: 92px; height: 60px; transform: translateX(-50%); pointer-events: none;
+    background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc5NicgaGVpZ2h0PSc2Micgdmlld0JveD0nMCAwIDk2IDYyJz4KPHBhdGggZD0nTTQ1IDMwIEwzMCA1OCBMMzcgNTUgTDQxIDYxIEw1MCAzMlonIGZpbGw9JyNhODFmMTYnLz48cGF0aCBkPSdNNTEgMzAgTDY2IDU4IEw1OSA1NSBMNTUgNjEgTDQ2IDMyWicgZmlsbD0nI2E4MWYxNicvPgo8cGF0aCBkPSdNNDggMjYgQzMyIDQgNiA0IDggMjAgQzEwIDM2IDM0IDM0IDQ4IDI4WicgZmlsbD0nI2M4MjYxYicvPjxwYXRoIGQ9J000OCAyNiBDNjQgNCA5MCA0IDg4IDIwIEM4NiAzNiA2MiAzNCA0OCAyOFonIGZpbGw9JyNjODI2MWInLz4KPHBhdGggZD0nTTQ2IDI2IEMzNCAxMiAxOCAxMCAxNiAyMCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjOGUxYTEyJyBzdHJva2Utd2lkdGg9JzIuNScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggZD0nTTUwIDI2IEM2MiAxMiA3OCAxMCA4MCAyMCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjOGUxYTEyJyBzdHJva2Utd2lkdGg9JzIuNScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+CjxwYXRoIGQ9J00yMCAxMiBDMjYgOSAzNCAxMSA0MCAxNycgZmlsbD0nbm9uZScgc3Ryb2tlPScjZmY4YTdhJyBzdHJva2Utb3BhY2l0eT0nLjYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggZD0nTTc2IDEyIEM3MCA5IDYyIDExIDU2IDE3JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZjhhN2EnIHN0cm9rZS1vcGFjaXR5PScuNicgc3Ryb2tlLXdpZHRoPScyJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz4KPHJlY3QgeD0nNDAnIHk9JzE5JyB3aWR0aD0nMTYnIGhlaWdodD0nMTUnIHJ4PSc1JyBmaWxsPScjYjMyMDFhJy8+PHJlY3QgeD0nNDMnIHk9JzIxJyB3aWR0aD0nNScgaGVpZ2h0PSc0JyByeD0nMicgZmlsbD0nI2ZmOGE3YScgb3BhY2l0eT0nLjU1Jy8+PC9zdmc+") center / contain no-repeat; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25));
+  }
+  @media (min-width: 1000px) { .visit-grid .map-wrap { height: 100%; } }
+  .photo-lights { position: relative; }
+  .holiday .photo-lights { margin: 30px 16px 28px; }
+  .holiday .photo-lights .about-photo { margin: 0; }
+  footer { position: relative; }
+  .holiday footer { padding-top: 62px; }
   /* ---------- Find us ---------- */
   .map { width: 100%; height: 260px; border: 0; border-radius: var(--radius); margin: 18px 0 14px; box-shadow: var(--shadow); background: #eadfcd; }
   .addr { font-size: 1.15rem; font-weight: 700; margin: 0 0 14px; }
@@ -603,7 +624,7 @@
   <!-- ABOUT -->
   <section class="about" id="about">
     <div class="wrap about-grid">
-      <img class="about-photo" src="images/sheri-sign.jpg" width="1237" height="1237" alt="Sheri standing beside the Sheri's Family Restaurant sign on the brick building" loading="lazy">
+      <div class="photo-lights"><img class="about-photo" src="images/sheri-sign.jpg" width="1237" height="1237" alt="Sheri standing beside the Sheri's Family Restaurant sign on the brick building" loading="lazy"></div>
       <div>
         <h2>Pull up a chair — you're family here.</h2>
         <span class="badge-2010">Since 2010</span>
@@ -660,8 +681,9 @@
     <div class="wrap">
       <h2>Find Us</h2>
       <div class="visit-grid">
+      <div class="map-wrap">
       <iframe class="map" title="Map showing Sheri's Place at 30 Main St, Springfield, VT" loading="lazy"
-        src="https://maps.google.com/maps?q=Sheri%27s+Place,+30+Main+St,+Springfield,+VT+05156&z=16&output=embed"></iframe>
+        src="https://maps.google.com/maps?q=Sheri%27s+Place,+30+Main+St,+Springfield,+VT+05156&z=16&output=embed"></iframe></div>
       <div>
       <p class="addr">30 Main St, Springfield, VT 05156</p>
       <div class="two">
@@ -770,6 +792,7 @@
 </div></dialog>
 
 <footer>
+  <div class="garland" aria-hidden="true"></div>
   <div class="wrap">
     <img src="images/logo.webp" alt="Sheri's" loading="lazy">
     <p>A family restaurant · Since 2010</p>
@@ -1343,22 +1366,43 @@ $("#statusText").textContent = h ? `Open today ${fmt(h[0])} – ${fmt(h[1])}` : 
 if (holidayOn) {
   document.documentElement.classList.add("holiday");
 
-  // String of lights traced around the outline of the logo (points in the logo's 1000x500 space)
-  const wrap = document.querySelector(".logo-wrap");
-  const wire = "M820 44L831 45L842 48L853 53L862 60L871 68L877 77L882 88L886 99L888 110L892 121L900 130L910 135L921 139L932 142L943 146L953 152L962 159L969 168L975 178L979 189L981 200L980 212L977 223L972 233L965 243L958 252L950 261L945 271L944 282L949 293L955 302L962 312L968 322L973 332L978 343L980 354L982 366L982 377L980 389L977 400L973 410L966 420L959 429L951 437L941 444L931 450L921 455L910 459L899 462L887 464L876 466L864 467L853 467L841 467L830 466L818 464L807 463L795 460L784 458L773 454L762 450L751 446L741 441L730 436L720 431L709 427L698 423L687 419L676 416L665 413L654 410L642 407L631 405L620 403L608 401L597 399L585 398L574 396L562 395L550 394L539 394L527 394L516 394L504 394L493 394L481 394L470 395L458 396L446 398L435 400L424 402L412 404L401 406L390 408L378 412L367 415L356 418L345 422L334 426L323 429L312 434L302 438L291 443L281 448L270 452L258 455L247 456L235 456L224 457L212 460L201 462L190 465L178 466L167 468L155 469L144 470L132 470L121 469L109 468L98 467L86 465L75 462L64 458L53 454L43 448L34 441L26 433L18 424L12 414L8 404L4 392L3 381L3 369L4 358L8 347L12 336L18 326L24 317L32 308L40 300L49 292L58 285L68 278L76 270L81 260L82 248L79 237L77 226L75 214L75 202L77 191L81 180L85 169L91 159L97 150L104 141L112 132L120 124L129 116L138 109L147 102L157 95L167 89L177 83L187 78L198 73L208 69L219 65L230 61L242 59L253 56L264 55L276 54L288 53L299 54L311 55L322 57L333 60L344 64L354 70L364 76L374 81L386 84L397 83L408 79L419 74L429 70L440 65L451 62L463 60L474 62L484 68L491 77L494 88L492 100L488 111L483 121L478 131L472 142L467 152L463 163L463 174L467 185L476 192L487 196L498 197L510 195L521 191L532 187L543 184L554 182L566 181L577 178L588 175L599 172L611 170L622 169L634 168L645 166L656 161L664 153L671 144L674 133L676 121L677 110L679 98L683 88L689 78L697 69L706 62L717 57L728 54L740 53L751 53L763 54L774 53L786 51L797 48L808 46Z";
-  const bulbs = [[820,44,-1],[877,77,60],[910,135,22],[969,168,54],[972,233,121],[949,293,61],[980,354,79],[966,420,126],[910,459,162],[841,467,-176],[773,454,-162],[709,427,-159],[642,407,-168],[574,396,-174],[504,394,179],[435,400,171],[367,415,163],[302,438,156],[235,456,176],[167,468,174],[98,467,-171],[34,441,-140],[3,381,-94],[24,317,-52],[76,270,-54],[75,202,-85],[104,141,-50],[157,95,-33],[219,65,-18],[288,53,0],[354,70,30],[419,74,-24],[484,68,42],[478,131,118],[476,192,30],[543,184,-12],[611,170,-6],[671,144,-64],[689,78,-52],[751,53,3]]; // x, y, angle of the outline there
+  // Christmas light strings: a wire plus bulbs pointing outward (angle 0 = pointing up)
   const colors = ["#ff4a3d", "#ffc83a", "#3fd16b", "#4aa8ff"];
-  let svg = `<defs>${colors.map((c, i) => `<radialGradient id="lg${i}"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join("")}</defs>`;
-  svg += `<path d="${wire}" fill="none" stroke="#123620" stroke-width="5" stroke-linejoin="round"/><path d="${wire}" fill="none" stroke="#2c6a3c" stroke-width="1.5" stroke-linejoin="round"/>`;
-  bulbs.forEach(([x, y, ang], i) => {
+  document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${colors.map((c, i) => `<radialGradient id="lg${i}"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join("")}</defs></svg>`);
+  const wireSvg = (d, w) => `<path d="${d}" fill="none" stroke="#123620" stroke-width="${w}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#2c6a3c" stroke-width="${w * .3}" stroke-linejoin="round"/>`;
+  const bulb = (x, y, ang, i, k) => {
     const ci = i % 4, p = `p${i % 3}`;
-    svg += `<g transform="translate(${x} ${y}) rotate(${ang + (i % 2 ? 8 : -8)})">
+    return `<g transform="translate(${x} ${y}) rotate(${ang + (i % 2 ? 8 : -8)}) scale(${k})">
       <circle class="glow ${p}" cx="0" cy="-22" r="30" fill="url(#lg${ci})"/>
       <rect x="-5" y="-8" width="10" height="10" rx="2" fill="#1d4a2a"/>
       <path class="glass ${p}" d="M-7 -8 C-10 -17 -6 -30 0 -35 C6 -30 10 -17 7 -8 Z" fill="${colors[ci]}"/>
       <path d="M-3 -12 C-4.5 -18 -2.5 -25 0 -28" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
-  });
+  };
+
+  // Around the outline of the logo (points in the logo's 1000x500 space)
+  const wrap = document.querySelector(".logo-wrap");
+  const logoWire = "M820 44L831 45L842 48L853 53L862 60L871 68L877 77L882 88L886 99L888 110L892 121L900 130L910 135L921 139L932 142L943 146L953 152L962 159L969 168L975 178L979 189L981 200L980 212L977 223L972 233L965 243L958 252L950 261L945 271L944 282L949 293L955 302L962 312L968 322L973 332L978 343L980 354L982 366L982 377L980 389L977 400L973 410L966 420L959 429L951 437L941 444L931 450L921 455L910 459L899 462L887 464L876 466L864 467L853 467L841 467L830 466L818 464L807 463L795 460L784 458L773 454L762 450L751 446L741 441L730 436L720 431L709 427L698 423L687 419L676 416L665 413L654 410L642 407L631 405L620 403L608 401L597 399L585 398L574 396L562 395L550 394L539 394L527 394L516 394L504 394L493 394L481 394L470 395L458 396L446 398L435 400L424 402L412 404L401 406L390 408L378 412L367 415L356 418L345 422L334 426L323 429L312 434L302 438L291 443L281 448L270 452L258 455L247 456L235 456L224 457L212 460L201 462L190 465L178 466L167 468L155 469L144 470L132 470L121 469L109 468L98 467L86 465L75 462L64 458L53 454L43 448L34 441L26 433L18 424L12 414L8 404L4 392L3 381L3 369L4 358L8 347L12 336L18 326L24 317L32 308L40 300L49 292L58 285L68 278L76 270L81 260L82 248L79 237L77 226L75 214L75 202L77 191L81 180L85 169L91 159L97 150L104 141L112 132L120 124L129 116L138 109L147 102L157 95L167 89L177 83L187 78L198 73L208 69L219 65L230 61L242 59L253 56L264 55L276 54L288 53L299 54L311 55L322 57L333 60L344 64L354 70L364 76L374 81L386 84L397 83L408 79L419 74L429 70L440 65L451 62L463 60L474 62L484 68L491 77L494 88L492 100L488 111L483 121L478 131L472 142L467 152L463 163L463 174L467 185L476 192L487 196L498 197L510 195L521 191L532 187L543 184L554 182L566 181L577 178L588 175L599 172L611 170L622 169L634 168L645 166L656 161L664 153L671 144L674 133L676 121L677 110L679 98L683 88L689 78L697 69L706 62L717 57L728 54L740 53L751 53L763 54L774 53L786 51L797 48L808 46Z";
+  const logoBulbs = [[820,44,-1],[877,77,60],[910,135,22],[969,168,54],[972,233,121],[949,293,61],[980,354,79],[966,420,126],[910,459,162],[841,467,-176],[773,454,-162],[709,427,-159],[642,407,-168],[574,396,-174],[504,394,179],[435,400,171],[367,415,163],[302,438,156],[235,456,176],[167,468,174],[98,467,-171],[34,441,-140],[3,381,-94],[24,317,-52],[76,270,-54],[75,202,-85],[104,141,-50],[157,95,-33],[219,65,-18],[288,53,0],[354,70,30],[419,74,-24],[484,68,42],[478,131,118],[476,192,30],[543,184,-12],[611,170,-6],[671,144,-64],[689,78,-52],[751,53,3]]; // x, y, angle of the outline there
+  let svg = wireSvg(logoWire, 5) + logoBulbs.map(([x, y, a], i) => bulb(x, y, a, i, 1)).join("");
   wrap.insertAdjacentHTML("afterbegin", `<svg class="lights" viewBox="0 0 1000 500" aria-hidden="true">${svg}</svg>`);
+
+  // Around the photo of Sheri: bulbs every ~36px along the rounded edge, redrawn if the photo resizes
+  const frame = document.querySelector(".photo-lights"), photo = frame.querySelector("img");
+  frame.insertAdjacentHTML("afterbegin", `<svg class="lights" aria-hidden="true"></svg>`);
+  const photoSvg = frame.querySelector("svg");
+  const drawPhotoLights = () => {
+    const W = frame.clientWidth, H = frame.clientHeight, r = parseFloat(getComputedStyle(photo).borderTopLeftRadius) || 0;
+    if (!W || !H) return;
+    const pts = [], line = (x0, y0, x1, y1, a) => { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0))); for (let i = 0; i < n; i++) pts.push([x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, a]); };
+    const arc = (cx, cy, a0) => { const n = Math.max(1, Math.round(r * 1.571)); for (let i = 0; i < n; i++) { const a = (a0 + 90 * i / n) * Math.PI / 180; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a), a0 + 90 * i / n + 90]); } };
+    line(r, 0, W - r, 0, 0); arc(W - r, r, -90); line(W, r, W, H - r, 90); arc(W - r, H - r, 0);
+    line(W - r, H, r, H, 180); arc(r, H - r, 90); line(0, H - r, 0, r, 270); arc(r, r, 180);
+    const n = Math.round(pts.length / 36), step = pts.length / n;
+    photoSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    photoSvg.innerHTML = wireSvg("M" + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L") + "Z", 3.2)
+      + Array.from({ length: n }, (_, i) => { const [x, y, a] = pts[Math.floor(i * step + step / 2)]; return bulb(x.toFixed(1), y.toFixed(1), a, i, .46); }).join("");
+  };
+  new ResizeObserver(drawPhotoLights).observe(frame);
   const canvas = document.querySelector(".hero .snow"), hero = canvas.parentElement, ctx = canvas.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let flakes = [], running = false, W = 0, H = 0;

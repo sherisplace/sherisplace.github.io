@@ -317,7 +317,12 @@
   .hol-group h3 { font-size: 1.15rem; color: var(--brick); margin-bottom: 6px; }
   .hol-group ul { margin: 0; padding: 0; list-style: none; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; }
   .hol-group li { padding: 10px 14px; border-bottom: 1px solid var(--line); font-weight: 600; }
-  .hol-group li b { font-weight: 800; }
+  .hol-group li b { display: block; font-weight: 800; white-space: nowrap; }   /* date on line 1, open/closed on line 2 */
+  @media (max-width: 360px) {
+    .sheet.center-pop { width: calc(100% - 20px); }
+    .sheet.center-pop .sheet-body { padding: 18px 14px 20px; }
+    .hol-group li { padding: 9px 12px; font-size: .95rem; }
+  }
   .hol-group li:last-child { border-bottom: 0; }
   .hol-ok { width: 100%; margin-top: 18px; }
 
@@ -718,12 +723,12 @@
   </div>
   <div id="holidayList">
     <div class="hol-group"><h3>Christmas</h3><ul>
-      <li><b>December 21st-23rd:</b> Open 5PM-8PM</li>
-      <li><b>December 24th-26th:</b> Closed</li>
-      <li><b>December 30th:</b> Open 5PM-8PM</li>
+      <li><b>December 21st-23rd</b>Open 5PM-8PM</li>
+      <li><b>December 24th-26th</b>Closed</li>
+      <li><b>December 30th</b>Open 5PM-8PM</li>
     </ul></div>
     <div class="hol-group"><h3>New Year</h3><ul>
-      <li><b>December 31st-January 2nd:</b> Open 5PM-8PM</li>
+      <li><b>December 31st-January 2nd</b>Open 5PM-8PM</li>
     </ul></div>
   </div>
   <button class="btn btn-brick hol-ok" type="button" onclick="closeSheet(this.closest('dialog'))">Got it</button>

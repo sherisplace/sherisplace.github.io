@@ -706,13 +706,13 @@
     <h2 id="sheetTitle">Hours</h2>
     <button class="sheet-close" type="button" aria-label="Close">&times;</button>
   </div>
-  <button class="hol-link" id="holidayLink" type="button" hidden>See our Christmas hours</button>
+  <button class="hol-link" id="holidayLink" type="button" hidden>See our holiday hours</button>
   <table class="hours"><tbody class="js-hours"></tbody></table>
 </div></dialog>
 
 <dialog class="sheet center-pop" id="holidaySheet" aria-labelledby="holidayTitle"><div class="sheet-body">
   <div class="sheet-head">
-    <h2 id="holidayTitle">Christmas Hours</h2>
+    <h2 id="holidayTitle">Holiday Hours</h2>
     <button class="sheet-close" type="button" aria-label="Close">&times;</button>
   </div>
   <div id="holidayList"></div>
@@ -749,13 +749,13 @@ const HOURS = {
 /* =====================================================================
    HOLIDAY HOURS (Christmas 2026). Dates listed here replace the regular
    hours above on that exact day; every other day uses the regular hours.
-   From popupFrom through until, the "Christmas Hours" pop-up opens once
+   From popupFrom through until, the "Holiday Hours" pop-up opens once
    per visit and the hours tables show real dates. After until, it all
    switches back to the regular hours by itself.
    Preview any day: https://sherisplacevt.com/?asof=2026-12-24
    ===================================================================== */
 const HOLIDAY = {
-  name: "Christmas Hours",
+  name: "Holiday Hours",
   popupFrom: "2026-12-14",
   until: "2027-01-02",
   dates: {
@@ -1270,7 +1270,7 @@ const rows = holidayOn
       const d = addDays(vt, i), special = isoOf(d) in HOLIDAY.dates;
       const label = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
       return `<tr class="${i === 0 ? "today" : ""}"><td>${label}${i === 0 ? " (today)" : ""}</td>
-        <td>${span(hoursFor(d))}${special ? `<small class="hol">${hoursFor(d) ? "Christmas week" : "Closed for Christmas"}</small>` : ""}</td></tr>`;
+        <td>${span(hoursFor(d))}${special ? `<small class="hol">${hoursFor(d) ? "Holiday hours" : "Closed for the holiday"}</small>` : ""}</td></tr>`;
     }).join("")
   : DAYS.map((d) => `
   <tr class="${d === today ? "today" : ""}"><td>${d}${d === today ? " (today)" : ""}</td>
@@ -1444,8 +1444,8 @@ if (params.has("qr")) {
   }
 }
 
-// Christmas hours pop-up: opens once per visit while the holiday schedule is on
-// (QR scans get the welcome pop-up instead; the Christmas hours are in the hours pop-up for them)
+// Holiday hours pop-up: opens once per visit while the holiday schedule is on
+// (QR scans get the welcome pop-up instead; the holiday hours are in the hours pop-up for them)
 if (holidayOn) {
   let shown = false;
   try { shown = sessionStorage.getItem("holidaySeen") === HOLIDAY.until; } catch {}
